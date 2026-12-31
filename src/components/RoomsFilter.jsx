@@ -1,6 +1,6 @@
 import React from 'react';
 import { useContext } from 'react';
-import { RoomContext } from '../context';
+import { RoomContext } from '../context.jsx';
 import Title from '../components/Title';
 
 // Get unique values
@@ -17,19 +17,18 @@ export default function RoomsFilter({ rooms }) {
 	//Add all
 	types = ['all', ...types];
 	//Map to JSX
-	types = types.map((item, index) => {
-		item = item[0].toUpperCase() + item.slice(1)
+	types = types.map((item) => {
 		return (
-			<option value={item} key={index}>
-				{item}
+			<option value={item} key={item}>
+				{item[0].toUpperCase() + item.slice(1)}
 			</option>
 		);
 	});
 
 	let people = getUnique(rooms, 'capacity');
-	people = people.map((item, index) => {
+	people = people.map((item) => {
 		return (
-			<option key={index} value={item}>
+			<option key={item} value={item}>
 				{item}
 			</option>
 		);
@@ -78,12 +77,13 @@ export default function RoomsFilter({ rooms }) {
 
 				{/* Size */}
 				<div className="form-group">
-					<label htmlFor="size">Room Size</label>
+					<label htmlFor="minSize">Room Size</label>
 					<div className="size-inputs">
 						<input
 							type="number"
 							name="minSize"
-							id="size"
+							id="minSize"
+							aria-label="Minimum room size"
 							value={minSize}
 							onChange={handleChange}
 							className="size-input"
@@ -91,7 +91,8 @@ export default function RoomsFilter({ rooms }) {
 						<input
 							type="number"
 							name="maxSize"
-							id="size"
+							id="maxSize"
+							aria-label="Maximum room size"
 							value={maxSize}
 							onChange={handleChange}
 							className="size-input"

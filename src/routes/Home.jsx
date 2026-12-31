@@ -2,7 +2,7 @@ import React from 'react'
 import Hero from '../components/Hero'
 import Banner from '../components/Banner'
 import Services from '../components/Services'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import FeaturedRooms from '../components/FeaturedRooms'
 
 export default function Home() {

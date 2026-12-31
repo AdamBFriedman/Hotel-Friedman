@@ -20,10 +20,7 @@ class RoomProvider extends Component {
 		pets: false,
 	};
 
-	//getData
-
 	componentDidMount() {
-		// this.getData
 		let rooms = this.formatData(items);
 		let featuredRooms = rooms.filter((room) => room.featured === true);
 		let maxPrice = Math.max(...rooms.map((item) => item.price));
