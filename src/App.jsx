@@ -1,6 +1,6 @@
 import React from 'react';
 import './App.css';
-import { Route, Switch } from 'react-router-dom';
+import { Route, Routes } from 'react-router';
 
 import Home from './routes/Home';
 import Rooms from './routes/Rooms';
@@ -13,12 +13,12 @@ function App() {
 	return (
 		<>
 			<Nav />
-			<Switch>
-				<Route exact path="/" component={Home} />
-				<Route exact path="/rooms/" component={Rooms} />
-				<Route path="/rooms/:slug" component={SingleRoom} />
-				<Route component={Error} />
-			</Switch>
+			<Routes>
+				<Route path="/" element={<Home />} />
+				<Route path="/rooms" element={<Rooms />} />
+				<Route path="/rooms/:slug" element={<SingleRoom />} />
+				<Route path="*" element={<Error />} />
+			</Routes>
 		</>
 	);
 }

@@ -4,7 +4,7 @@ import Room from './Room';
 export default function RoomsList({ rooms }) {
 	if (rooms.length === 0) {
 		return (
-			<div className="empty-search">
+			<div className="empty-search" role="status">
 				<h3>Unfortunately, no rooms matched your search parameters.</h3>
 			</div>
 		);
